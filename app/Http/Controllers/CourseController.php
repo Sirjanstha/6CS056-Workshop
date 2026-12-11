@@ -55,10 +55,19 @@ class CourseController extends Controller
     public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
-
+        
         $course->delete();
 
         return redirect()->route('courses.index')->with('success', 'Course deleted successfully');
+    }
+
+    public function search(Request $request) {
+        $searchTerm = $request->input('search');
+
+        $courses = auth()->user()->role === 'admin' ? Course::where('name', 'like', "%{$searchTerm}%")->get() :
+            auth()->user()->courses()->where('name', 'like', "%{$searchTerm}%")->get();
+
+        return response()->json(['html' => view('course.partials.results', ['courses' => $courses])->render()]);
     }
 
     private function rules(): array {
