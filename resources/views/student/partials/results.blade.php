@@ -1,20 +1,20 @@
 @forelse($students as $student)
-    <tr>
-        <td>{{ $student->id }}</td>
-        <td>{{ $student->name }}</td>
-        <td>{{ $student->email }}</td>
-        <td>{{ $student->phone }}</td>
-        <td>{{ $student->date_of_birth }}</td>
+    <tr class="hover:bg-gray-50">
+        <td class="whitespace-nowrap px-4 py-3">{{ $student->id }}</td>
+        <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">{{ $student->name }}</td>
+        <td class="whitespace-nowrap px-4 py-3">{{ $student->email }}</td>
+        <td class="whitespace-nowrap px-4 py-3">{{ $student->phone }}</td>
+        <td class="whitespace-nowrap px-4 py-3">{{ $student->date_of_birth }}</td>
 
-        <td>
-            <a href="{{ route('students.show', $student) }}">View</a>
-            <a href="{{ route('students.edit', $student) }}">Edit</a>
+        <td class="whitespace-nowrap px-4 py-3">
+            <a class="font-medium text-blue-700 hover:text-blue-900" href="{{ route('students.show', $student) }}">View</a>
+            <a class="ml-2 font-medium text-blue-700 hover:text-blue-900" href="{{ route('students.edit', $student) }}">Edit</a>
 
             <x-delete-form :action="route('students.destroy', $student)" />
         </td>
     </tr>
 @empty
     <tr>
-        <td colspan="6">No students found.</td>
+        <td class="px-4 py-8 text-center text-gray-500" colspan="6">No students found.</td>
     </tr>
 @endforelse
